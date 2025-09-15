@@ -1,0 +1,120 @@
+/* Fondo oscuro con blur */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  display: none; /* oculto por defecto */
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Caja del ticket */
+#ticket {
+  background: #fff;
+  padding: 24px 20px;
+  border-radius: 18px;
+  width: 340px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  font-family: "Inter", sans-serif;
+}
+
+/* Título */
+#ticket h2 {
+  margin-top: 0;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+  color: #2d6a4f; /* mismo color que el botón */
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  letter-spacing: 0.2px;
+}
+
+/* Lista de productos */
+#contenido-ticket p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* centra verticalmente */
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+/* Contenedor producto (imagen + texto) */
+#contenido-ticket .producto-container {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* espacio entre imagen y nombre */
+}
+
+/* Imagen del producto */
+#contenido-ticket p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 16px;
+}
+
+/* Ahora el cuadrito incluye imagen + nombre */
+#contenido-ticket .producto-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f9fafb;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 500;
+  color: #171717;
+}
+
+/* Imagen dentro del cuadrito */
+#contenido-ticket .producto-container img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* Precio aparte, alineado a la derecha */
+#contenido-ticket .precio {
+  font-weight: 400;
+  color: #111;
+  position: relative;
+  top: 3px; /* lo baja un poco */
+}
+
+/* Botón cerrar */
+#ticket button {
+  display: block;
+  margin: 18px auto 0;
+  padding: 10px 16px;
+  background: #2d6a4f;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+#ticket button:hover {
+  background: #1b4332;
+}
+
+/* Total */
+#contenido-ticket .total-centro {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #2d6a4f; /* mismo verde del título */
+}

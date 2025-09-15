@@ -5,44 +5,54 @@
     <title>Supermercado Chino🛒</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="productos.css">
+    <link rel="stylesheet" href="ticket.css">
+    <link rel="stylesheet" href="carrito.css">
     <script src="javascript.js" defer></script>
 </head>
 <body>
     <h1>Supermercado Chino 🛒</h1>
-    <p>Haz click en un producto para agregarlo al carrito</p>
+    <p>Seleccioná un producto y agregalo a tu carrito</p>
+
+    <div id="overlay">
+        <div id="ticket">
+            <h2>Ticket de compra 🧾</h2>
+            <div id="contenido-ticket"></div>
+            <button onclick="cerrarTicket()">Cerrar</button>
+        </div>
+    </div>
 
     <div class="productos">
-        <div class="producto" onclick="agregarAlCarrito('banana')">
+        <div class="producto" id="deshabilitar_banana" onclick="agregarAlCarrito('banana')">
         <img src="./Fotos/960px-Banana.png" alt="Banana">
         <p>Banana</p>
         <p>$65 pesos</p>
         </div>
 
-        <div class="producto" onclick="agregarAlCarrito('manzana')">
+        <div class="producto" id="deshabilitar_manzana" onclick="agregarAlCarrito('manzana')">
         <img src="./Fotos/red-apple-isolated-on-white-png.webp" alt="Manzana">
         <p>Manzana</p>
         <p>$50 pesos</p>
         </div>
 
-        <div class="producto" onclick="agregarAlCarrito('carne')">
+        <div class="producto" id="deshabilitar_carne" onclick="agregarAlCarrito('carne')">
         <img src="./Fotos/pngtree-a-piece-of-meat-that-is-cut-in-half-png-image_11955762.png" alt="Carne">
         <p>Carne</p>
         <p>$245 pesos</p>
         </div>
 
-        <div class="producto" onclick="agregarAlCarrito('huevos')">
+        <div class="producto" id="deshabilitar_huevos" onclick="agregarAlCarrito('huevos')">
         <img src="./Fotos/fresh-chicken-eggs-in-woven-bamboo-basket-isolated-with-clipping-path-in-file-format-close-up-with-full-focus-png.webp" alt="Huevos">
         <p>Huevos</p>
         <p>$90 pesos</p>
         </div>
 
-        <div class="producto" onclick="agregarAlCarrito('pan')">
+        <div class="producto" id="deshabilitar_pan" onclick="agregarAlCarrito('pan')">
         <img src="./Fotos/bread-slice-on-white-transparent-background-format-png.webp" alt="Pan">
         <p>Pan</p>
         <p>$140 pesos</p>
         </div>
 
-        <div class="producto" onclick="agregarAlCarrito('arroz')">
+        <div class="producto" id="deshabilitar_arroz" onclick="agregarAlCarrito('arroz')">
         <img src="./Fotos/arroz-lucchetti-largofino-1kg.png" alt="Arroz">
         <p>Arroz</p>
         <p>$110 pesos</p>
@@ -61,8 +71,9 @@
         <p class="precio">Saldo Disponible: $<span id="saldo">950</span></p>
         <p class="precio">Total: $<span id="total">0</span></p>
     
-    <button id="btnComprar" onclick="borrarCarrito()">Vaciar Carrito</button>
-    <button id="btnComprar" onclick="mostrarTicket()">Comprar</button>
+    <button id="btnComprar" onclick="mostrarTicket()">Carrito actual</button>
+    <button id="btnComprar" onclick="borrarCarrito()">Vaciar</button>
+    <button id="btnComprar" onclick="comprarProductos()">Comprar</button>
     </div>
 </body>
 </html>

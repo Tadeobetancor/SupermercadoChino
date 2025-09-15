@@ -24,25 +24,33 @@ let ticket = []
 
 function agregarAlCarrito(producto) {
   const costo = precio[producto]
-  ticket.push(producto)
   if (saldo - costo < 0) {
-      alert("Saldo insuficiente para comprar " + producto + " ❌")
       return
   }
   if (carrito.length >= 5) {
-      alert("El carrito está lleno ❌")
       return
   }
-  
-  carrito.push(producto);
+  ticket.push(producto)
+  carrito.push(producto)
 
   total += costo
   saldo -= costo
   actualizarCarrito()
+  actualizarCartelera()
+}
 
-  console.log("----------------------------")
-  console.log("Producto: " + producto);
-  console.log("Costo: " + costo);
+function actualizarCartelera() {
+  const productos = ["banana", "manzana", "carne", "huevos", "pan", "arroz"];
+  productos.forEach(producto => {
+    const costo = precio[producto];
+    const div = document.getElementById("deshabilitar_" + producto);
+
+    if (saldo < costo) {
+      div.classList.add("deshabilitado");
+    } else {
+      div.classList.remove("deshabilitado");
+    }
+  });
 }
 
 function actualizarCarrito() {
@@ -65,13 +73,85 @@ function borrarCarrito(){
   actualizarCarrito()
 }
 
-function mostrarTicket(){
-  console.log("--------------TICKET--------------")
-  let listadoTotal = ticket.map(item => ({ Producto: item, Precio: precio[item]}));
-  console.table(listadoTotal);
-  
+//------------Comprar Productos---------------
+
+function comprarProductos(){
+  mostrarTicket()
+  guardarTicketEnHistorial(ticket)
+
   borrarCarrito()
   ticket = []
   saldo = 950
-  document.getElementById("saldo").textContent = saldo;
+  
+  actualizarCartelera()
+  document.getElementById("saldo").textContent = saldo
+}
+
+//------------Ticket---------------
+
+function mostrarTicket() {
+  let listadoTotal = ticket.map(item => ({ Producto: item, Precio: precio[item], Imagen: imagenes[item] }));
+
+  if (listadoTotal.length === 0) {
+    return
+  }
+
+  const overlay = document.getElementById("overlay");
+  const contenido = document.getElementById("contenido-ticket");
+
+  contenido.innerHTML = "";
+
+  let totalGastado = 0;
+  listadoTotal.forEach(item => {
+    totalGastado += item.Precio;
+    const linea = document.createElement("p");
+
+    const productoContainer = document.createElement("div");
+    productoContainer.className = "producto-container";
+
+    const img = document.createElement("img");
+    img.src = item.Imagen;
+    img.alt = item.Producto;
+
+    const nombre = document.createElement("span");
+    nombre.textContent = item.Producto;
+
+    productoContainer.appendChild(img);
+    productoContainer.appendChild(nombre);
+
+    const precioSpan = document.createElement("span");
+    precioSpan.className = "precio";
+    precioSpan.textContent = `$${item.Precio}`;
+
+    linea.appendChild(productoContainer);
+    linea.appendChild(precioSpan);
+
+    contenido.appendChild(linea);
+  });
+
+  const totalLinea = document.createElement("div");
+  totalLinea.className = "total-centro";
+  totalLinea.textContent = `Total: $${totalGastado}`;
+
+  contenido.appendChild(totalLinea);
+  
+  overlay.style.display = "flex";
+}
+
+function cerrarTicket(){
+  document.getElementById("overlay").style.display = "none";
+}
+
+//------------sessionStorage de Tickets---------------
+
+let numero = 0;
+
+function guardarTicketEnHistorial(ticketActual) {
+  let historial = JSON.parse(sessionStorage.getItem("historialTickets")) || [];
+
+  numero += 1;
+  let ticket = {[`Compra Numero: ${numero}`]: {productos: ticketActual}};
+  historial.push(ticket);
+
+  sessionStorage.setItem("historialTickets", JSON.stringify(historial));
 }
