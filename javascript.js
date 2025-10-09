@@ -1,35 +1,33 @@
-const precio = {
-  banana: 65,
-  manzana: 50,
-  carne: 245,
-  huevos: 90,
-  pan: 140,
-  arroz: 110
-}
+let precio = {};
+let imagenes = {};
 
-const imagenes = {
-  banana: "./Fotos/960px-Banana.png",
-  manzana: "./Fotos/red-apple-isolated-on-white-png.webp",
-  carne: "./Fotos/pngtree-a-piece-of-meat-that-is-cut-in-half-png-image_11955762.png",
-  huevos: "./Fotos/fresh-chicken-eggs-in-woven-bamboo-basket-isolated-with-clipping-path-in-file-format-close-up-with-full-focus-png.webp",
-  pan: "./Fotos/bread-slice-on-white-transparent-background-format-png.webp",
-  arroz: "./Fotos/arroz-lucchetti-largofino-1kg.png"
-}
+let saldo = 950;
+let total = 0;
 
-let saldo = 950
-let total = 0
+let carrito = [];
+let ticket = [];
 
-let carrito = []
-let ticket = []
+fetch("productos.json")
+  .then(res => res.json())
+  .then(data => { 
+    data.forEach(
+      prod => 
+    {
+      precio[prod.nombre] = prod.precio;
+      imagenes[prod.nombre] = prod.imagen;
+    } 
+                );
+    actualizarCartelera(); 
+  })
+  .catch(err => console.error("Error al cargar productos.json:", err));
 
 function agregarAlCarrito(producto) {
   const costo = precio[producto]
-  if (saldo - costo < 0) {
-      return
-  }
-  if (carrito.length >= 5) {
-      return
-  }
+
+  if (saldo - costo < 0) return;
+
+  if (carrito.length >= 5) return;
+
   ticket.push(producto)
   carrito.push(producto)
 
@@ -37,6 +35,41 @@ function agregarAlCarrito(producto) {
   saldo -= costo
   actualizarCarrito()
   actualizarCartelera()
+
+  Swal.fire({
+    title: 'Producto agregado',
+    text: `Se agregó ${producto} al carrito`,
+    icon: 'success',
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 1200,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+      toast.addEventListener('mouseenter', Swal.stopTimer)
+      toast.addEventListener('mouseleave', Swal.resumeTimer)
+    }
+  })
+
+    setTimeout(noHayMasPlata, 1600)
+
+}
+function noHayMasPlata() {
+  const productos = Object.keys(precio);
+  
+  if (productos.every(producto => precio[producto] > saldo)) {
+    Swal.fire({
+      title: "Saldo insuficiente",
+      text: "No tienes saldo suficiente para más productos. ¿Quieres seguir con la compra?",
+      icon: "warning",
+      confirmButtonText: 'Comprar',
+      confirmButtonColor: "#2e7d32",
+    }).then((result) => {
+      if (result.isConfirmed) {
+        comprarProductos();
+      }
+    })
+  }
 }
 
 function actualizarCartelera() {

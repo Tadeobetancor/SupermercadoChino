@@ -1,0 +1,32 @@
+[
+  {
+    "nombre": "banana",
+    "precio": 65,
+    "imagen": "./Fotos/960px-Banana.png"
+  },
+  {
+    "nombre": "manzana",
+    "precio": 50,
+    "imagen": "./Fotos/red-apple-isolated-on-white-png.webp"
+  },
+  {
+    "nombre": "carne",
+    "precio": 245,
+    "imagen": "./Fotos/pngtree-a-piece-of-meat-that-is-cut-in-half-png-image_11955762.png"
+  },
+  {
+    "nombre": "huevos",
+    "precio": 90,
+    "imagen": "./Fotos/fresh-chicken-eggs-in-woven-bamboo-basket-isolated-with-clipping-path-in-file-format-close-up-with-full-focus-png.webp"
+  },
+  {
+    "nombre": "pan",
+    "precio": 140,
+    "imagen": "./Fotos/bread-slice-on-white-transparent-background-format-png.webp"
+  },
+  {
+    "nombre": "arroz",
+    "precio": 110,
+    "imagen": "./Fotos/arroz-lucchetti-largofino-1kg.png"
+  }
+]
